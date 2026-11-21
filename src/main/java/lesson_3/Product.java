@@ -1,3 +1,5 @@
+package lesson_3;
+
 public class Product {
     private final String name;
     private final String date;

@@ -1,3 +1,5 @@
+package lesson_3;
+
 public class Park {
 
     public class Attraction {
