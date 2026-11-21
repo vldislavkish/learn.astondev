@@ -1,6 +1,8 @@
+package lesson_2;
+
 import java.util.Arrays;
 
-public class Lesson_2 {
+public class lesson_2 {
     public static void main(String[] args) {
         System.out.println("Домашнее задание к Лекции 2.2\n");
 
