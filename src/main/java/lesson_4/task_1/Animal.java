@@ -9,14 +9,18 @@ class Program {
 //        Animal.getCountAnimal();
 
         Dog dogAsd = new Dog("asd");
-        dogAsd.run(5020);
+        Dog dogZxc = new Dog("zxc");
+        dogAsd.run(15);
+        dogZxc.swim(5);
+        Dog.getCountDog();
+        Animal.getCountAnimal();
     }
 }
 
 
 public class Animal {
-    private String name;
-    static int countAnimal = 0;
+    private final String name;
+    private static int countAnimal = 0;
 
     public Animal(String name){
         this.name = name;
@@ -24,7 +28,12 @@ public class Animal {
     }
 
     public void swim(int swimDistance){
-        System.out.printf("%s проплыл %d м.%n", name, swimDistance);
+        if (swimDistance > 0){
+            System.out.printf("%s проплыл %d м.%n", name, swimDistance);
+        } else {
+            System.out.printf("Животное не может проплыть %d м.%n", swimDistance);
+        }
+
     }
 
     public void run(int runDistance){
@@ -43,9 +52,7 @@ public class Animal {
 
 class Dog extends Animal {
 
-    static int countDog = 0;
-    private final int dogRunDistance = 500;
-    private final int dogSwimDistance = 10;
+    private static int countDog = 0;
 
     Dog(String name){
         super(name);
@@ -53,12 +60,28 @@ class Dog extends Animal {
     }
 
     @Override
+    public void swim(int swimDistance) {
+
+        int dogSwimDistance = 10;
+        if (dogSwimDistance >= swimDistance){
+            super.swim(swimDistance);
+        } else {
+            System.out.printf("Собака не может проплыть %d м.%n", swimDistance);
+        }
+    }
+
+    @Override
     public void run(int runDistance) {
 
+        int dogRunDistance = 500;
         if (dogRunDistance >= runDistance){
             super.run(runDistance);
         } else {
             System.out.printf("Собака не может пробежать %d м.%n", runDistance);
         }
+    }
+
+    public static void getCountDog(){
+        System.out.printf("Количество собак: %d.%n", countDog);
     }
 }
