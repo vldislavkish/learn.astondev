@@ -10,10 +10,16 @@ class Program {
 
         Dog dogAsd = new Dog("asd");
         Dog dogZxc = new Dog("zxc");
-        dogAsd.run(15);
-        dogZxc.swim(5);
+//        dogAsd.run(15);
+//        dogZxc.swim(5);
         Dog.getCountDog();
         Animal.getCountAnimal();
+        Cat catAsd = new Cat("asd");
+        catAsd.swim(123);
+        catAsd.run(250);
+        Animal.getCountAnimal();
+        Cat.getCountCat();
+
     }
 }
 
@@ -61,9 +67,9 @@ class Dog extends Animal {
 
     @Override
     public void swim(int swimDistance) {
-
         int dogSwimDistance = 10;
         if (dogSwimDistance >= swimDistance){
+            System.out.print("Собака по имени ");
             super.swim(swimDistance);
         } else {
             System.out.printf("Собака не может проплыть %d м.%n", swimDistance);
@@ -72,9 +78,9 @@ class Dog extends Animal {
 
     @Override
     public void run(int runDistance) {
-
         int dogRunDistance = 500;
         if (dogRunDistance >= runDistance){
+            System.out.print("Собака по имени ");
             super.run(runDistance);
         } else {
             System.out.printf("Собака не может пробежать %d м.%n", runDistance);
@@ -83,5 +89,36 @@ class Dog extends Animal {
 
     public static void getCountDog(){
         System.out.printf("Количество собак: %d.%n", countDog);
+    }
+}
+
+
+class Cat extends Animal {
+
+    private static int countCat = 0;
+
+    Cat(String name){
+        super(name);
+        countCat++;
+    }
+
+    @Override
+    public void swim(int swimDistance) {
+        System.out.println("Кот не умеет плавать");
+    }
+
+    @Override
+    public void run(int runDistance) {
+        int catRunDistance = 200;
+        if (catRunDistance >= runDistance){
+            System.out.print("Кот по имени ");
+            super.run(runDistance);
+        } else {
+            System.out.printf("Кот не может пробежать %d м.%n", runDistance);
+        }
+    }
+
+    public static void getCountCat(){
+        System.out.printf("Количество котов: %d.%n", countCat);
     }
 }
