@@ -10,8 +10,9 @@ class Program {
 
         Dog dogAsd = new Dog("asd");
         Dog dogZxc = new Dog("zxc");
-//        dogAsd.run(15);
-//        dogZxc.swim(5);
+        Dog.getCountDog();
+        dogAsd.run(-15);
+        dogZxc.swim(5);
         Dog.getCountDog();
         Animal.getCountAnimal();
         Cat catAsd = new Cat("asd");
@@ -79,7 +80,6 @@ class Dog extends Animal {
     public void run(int runDistance) {
         int dogRunDistance = 500;
         if (dogRunDistance >= runDistance){
-            System.out.print("Собака по имени ");
             super.run(runDistance);
         } else {
             System.out.printf("Собака не может пробежать %d м.%n", runDistance);
@@ -110,7 +110,6 @@ class Cat extends Animal {
     public void run(int runDistance) {
         int catRunDistance = 200;
         if (catRunDistance >= runDistance){
-            System.out.print("Кот по имени ");
             super.run(runDistance);
         } else {
             System.out.printf("Кот не может пробежать %d м.%n", runDistance);
