@@ -69,7 +69,6 @@ class Dog extends Animal {
     public void swim(int swimDistance) {
         int dogSwimDistance = 10;
         if (dogSwimDistance >= swimDistance){
-            System.out.print("Собака по имени ");
             super.swim(swimDistance);
         } else {
             System.out.printf("Собака не может проплыть %d м.%n", swimDistance);
