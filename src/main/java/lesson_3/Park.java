@@ -7,7 +7,7 @@ public class Park {
         private String operatingHours;
         private int price;
 
-        public Attraction (String name, String operatingHours, int price) {
+        public Attraction(String name, String operatingHours, int price) {
             this.name = name;
             this.operatingHours = operatingHours;
             this.price = price;
@@ -17,6 +17,5 @@ public class Park {
     public static void main(String[] args) {
         Park.Attraction attraction = new Park().new Attraction("Колесо обозрения",
                 "10:00 - 22:00", 500);
-
     }
 }

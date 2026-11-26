@@ -8,8 +8,8 @@ public class Product {
     private final int price;
     private final boolean buyersBookingStatus;
 
-    public Product (String name, String date, String manufacturer,
-                    String country, int price, boolean buyersBookingStatus) {
+    public Product(String name, String date, String manufacturer,
+                   String country, int price, boolean buyersBookingStatus) {
         this.name = name;
         this.date = date;
         this.manufacturer = manufacturer;
@@ -41,6 +41,5 @@ public class Product {
         for (Product product : productsArray) {
             product.productInfoConsole();
         }
-
     }
 }
