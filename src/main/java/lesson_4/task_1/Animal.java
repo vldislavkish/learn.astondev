@@ -25,15 +25,11 @@ class Program {
         bowl.setBowlLevel(40);
         Cat[] cats = new Cat[] {new Cat("borya"), new Cat("jora"), new Cat("markiz")};
 
-        for (int i = 0; i < cats.length; i++) {
-            cats[i].catEating(bowl, 15);
-            cats[i].isSatiety();
+        for (Cat cat: cats) {
+            cat.catEating(bowl, -15);
+            cat.isSatiety();
             System.out.println(bowl.getBowlLevel());
         }
-
-
-
-
     }
 }
 
@@ -135,13 +131,18 @@ class Cat extends Animal {
     }
 
     public void catEating(Bowl bowl, int catEat) {
-        if (bowl.getBowlLevel() >= catEat) {
-            int bowlLevel = bowl.getBowlLevel() - catEat;
-            bowl.setBowlLevel(bowlLevel);
-            satiety = true;
+        if (catEat > 0) {
+            if (bowl.getBowlLevel() >= catEat) {
+                int bowlLevel = bowl.getBowlLevel() - catEat;
+                bowl.setBowlLevel(bowlLevel);
+                satiety = true;
+            } else {
+                System.out.printf("Для котика %s недостаточно еды в миске%n", name);
+            }
         } else {
-            System.out.printf("Для котика %s недостаточно еды в миске%n", name);
+            System.out.println("Недопустимое кол-во еды");
         }
+
     }
 
     public void isSatiety() {
@@ -167,5 +168,13 @@ class Bowl {
 
     public int getBowlLevel() {
         return bowlLevel;
+    }
+
+    public void addFood(int foodLevel) {
+        if (foodLevel > 0) {
+            this.bowlLevel += foodLevel;
+        } else {
+            System.out.println("Недопустимое кол-во еды");
+        }
     }
 }
