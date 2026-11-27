@@ -2,7 +2,7 @@ package lesson_4.task_2;
 
 import java.awt.*;
 
-public abstract class Shape {
+public abstract class Shape implements ShapeMetrics {
     private final Color fillColor;
     private final Color borderColor;
 
