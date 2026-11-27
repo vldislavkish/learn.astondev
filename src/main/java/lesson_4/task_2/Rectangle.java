@@ -16,4 +16,9 @@ public class Rectangle extends Shape {
     public double getArea() {
         return length * width;
     }
+
+    @Override
+    public double getPerimeter() {
+        return calcPerimeter(length, width, length, width);
+    }
 }
