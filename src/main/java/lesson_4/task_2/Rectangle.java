@@ -3,22 +3,22 @@ package lesson_4.task_2;
 import java.awt.*;
 
 public class Rectangle extends Shape {
-    private final double length;
-    private final double width;
+    private final double sideA;
+    private final double sideB;
 
-    Rectangle(double length, double width, Color fillColor, Color borderColor) {
+    Rectangle(double sideA, double sideB, Color fillColor, Color borderColor) {
         super(fillColor, borderColor);
-        this.length = length;
-        this.width = width;
+        this.sideA = sideA;
+        this.sideB = sideB;
     }
 
     @Override
     public double getArea() {
-        return length * width;
+        return sideA * sideB;
     }
 
     @Override
     public double getPerimeter() {
-        return calcPerimeter(length, width, length, width);
+        return calcPerimeter(sideA, sideB, sideA, sideB);
     }
 }
