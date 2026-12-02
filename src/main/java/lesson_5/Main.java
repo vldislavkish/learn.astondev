@@ -29,11 +29,25 @@ public class Main {
                 {"13", "14", "15", "16"}
         };
 
+        runScenario(validMatrix, invalidMatrix1, invalidMatrix2, invalidMatrix3);
+
         try {
-            int sum = MatrixSumCalculator.calculateSum(invalidMatrix3);
-            System.out.println("Сумма элементов массива: " + sum);
-        } catch (MyArraySizeException | MyArrayDataException e) {
-            System.out.println("Ошибка при обработке массива: " + e.getMessage());
+            int i = 3;
+            int j = 10;
+            System.out.printf("Значение в строке %s столбца %s равно %s%n", i, j, validMatrix[i][j]);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    public static void runScenario(String[][]... matrices) {
+        for (String[][] matrix : matrices) {
+            try {
+                int sum = MatrixSumCalculator.calculateSum(matrix);
+                System.out.println("Сумма элементов массива: " + sum);
+            } catch (MyArraySizeException | MyArrayDataException e) {
+                System.out.println("Ошибка при обработке массива: " + e.getMessage());
+            }
         }
     }
 }

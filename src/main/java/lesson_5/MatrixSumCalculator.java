@@ -12,7 +12,7 @@ public class MatrixSumCalculator {
         for (int i = 0; i < array.length; i++) {
             if (array[i].length != COLS) throw new MyArraySizeException(
                     String.format("Неверное кол-во столбцов. " +
-                            "Необходимо %d, в %d строку передано %d столбцов", COLS, i + 1, array[i].length)
+                            "Необходимо %d, в %d строку передано %d столбцов", COLS, i, array[i].length)
             );
             for (int j = 0; j < array[i].length; j++) {
                 try {
