@@ -29,11 +29,10 @@ class Cat extends Animal {
         System.out.printf("Количество котов: %d.%n", countCat);
     }
 
-    public void catEating(Bowl bowl, int catEat) {
-        if (catEat > 0) {
-            if (bowl.getBowlLevel() >= catEat) {
-                int bowlLevel = bowl.getBowlLevel() - catEat;
-                bowl.setBowlLevel(bowlLevel);
+    public void catEat(Bowl bowl, int foodLevel) {
+        if (foodLevel > 0) {
+            if (bowl.getBowlLevel() >= foodLevel) {
+                bowl.decreaseFood(foodLevel);
                 satiety = true;
             } else {
                 System.out.printf("Для котика %s недостаточно еды в миске%n", name);
@@ -43,7 +42,7 @@ class Cat extends Animal {
         }
     }
 
-    public void isSatiety() {
+    public void showSatiety() {
         if (satiety) {
             System.out.printf("Котик %s сыт.%n", name);
         } else {

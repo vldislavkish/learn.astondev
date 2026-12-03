@@ -3,11 +3,11 @@ package lesson_4.task_1;
 class Bowl {
     private int bowlLevel;
 
-    public void setBowlLevel(int bowlLevel) {
-        if (bowlLevel >= 0) {
-            this.bowlLevel = bowlLevel;
+    public void decreaseFood(int foodLevel) {
+        if (foodLevel > 0) {
+            this.bowlLevel -= foodLevel;
         } else {
-            System.out.printf("Наполняемость миски не может быть равна %d%n", bowlLevel);
+            System.out.println("Недопустимое кол-во еды");
         }
     }
 
