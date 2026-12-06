@@ -1,4 +1,4 @@
-package lesson_6;
+package lesson_6.task_1;
 
 import java.util.List;
 import java.util.Set;
@@ -16,13 +16,23 @@ public class Student {
         this.grades = grades;
     }
 
-    public void expulsionStudent(Set<Student> students) {
+    public static void expulsionStudent(Set<Student> students) {
         students.removeIf(student -> student.avgGradeStudent() < 3);
     }
 
-    public void promotionStudentCourse() {
-        if (avgGradeStudent() >= 3) {
-            course++;
+    public static void promotionStudentCourse(Set<Student> students) {
+        for (Student student : students) {
+            if (student.avgGradeStudent() >= 3) {
+                student.course ++;
+            }
+        }
+    }
+
+    public static void printStudents(Set<Student> students, int course) {
+        for (Student student : students) {
+            if (student.course == course) {
+                System.out.printf("%s ", student.name);
+            }
         }
     }
 
