@@ -20,11 +20,22 @@ public class Student {
         students.removeIf(student -> student.avgGradeStudent() < 3);
     }
 
+    public void promotionStudentCourse() {
+        if (avgGradeStudent() >= 3) {
+            course++;
+        }
+    }
+
     private double avgGradeStudent() {
         int sum = 0;
-        for (int grade : grades) {
-            sum += grade;
+        if (grades == null || grades.isEmpty()) {
+            System.out.println("У данного студента нет оценок");
+            return 0;
+        } else {
+            for (int grade : grades) {
+                sum += grade;
+            }
+            return (double) sum / grades.size();
         }
-        return (double) sum / grades.size();
     }
 }
