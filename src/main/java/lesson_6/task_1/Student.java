@@ -1,7 +1,6 @@
 package lesson_6.task_1;
 
 import java.util.List;
-import java.util.Set;
 
 public class Student {
     private String name;
@@ -16,27 +15,19 @@ public class Student {
         this.grades = grades;
     }
 
-    public static void expulsionStudent(Set<Student> students) {
-        students.removeIf(student -> student.avgGradeStudent() < 3);
+    public int getCourse() {
+        return course;
     }
 
-    public static void promotionStudentCourse(Set<Student> students) {
-        for (Student student : students) {
-            if (student.avgGradeStudent() >= 3) {
-                student.course ++;
-            }
-        }
+    public void setCourse(int course) {
+        this.course = course;
     }
 
-    public static void printStudents(Set<Student> students, int course) {
-        for (Student student : students) {
-            if (student.course == course) {
-                System.out.printf("%s ", student.name);
-            }
-        }
+    public String getName() {
+        return name;
     }
 
-    private double avgGradeStudent() {
+    public double avgGradeStudent() {
         int sum = 0;
         if (grades == null || grades.isEmpty()) {
             System.out.println("У данного студента нет оценок");
