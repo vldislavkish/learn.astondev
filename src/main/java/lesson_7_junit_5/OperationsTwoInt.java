@@ -1,6 +1,6 @@
 package lesson_7_junit_5;
 
-public class OperationsTwoIntegers {
+public class OperationsTwoInt {
 
     public int add(int a, int b) {
         return a + b;
