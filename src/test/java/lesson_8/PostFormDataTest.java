@@ -8,7 +8,8 @@ import static org.hamcrest.Matchers.equalTo;
 public class PostFormDataTest {
     @Test
     public void postFormDataTest() {
-        given().formParam("name", "John").
+        given().contentType("application/x-www-form-urlencoded;charset=UTF-8").
+                formParam("name", "John").
                 when().post("https://postman-echo.com/post").
                 then().statusCode(200).
                 body("data", equalTo(""),
