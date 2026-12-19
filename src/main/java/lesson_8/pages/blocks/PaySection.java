@@ -1,0 +1,52 @@
+package lesson_8.pages.blocks;
+
+import lesson_8.core.BaseSeleniumPage;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+
+import java.util.List;
+
+public class PaySection extends BaseSeleniumPage {
+    @FindBy(xpath = "//*[@class='pay__wrapper']//h2")
+    private WebElement payWrapperTitle;
+    @FindBy(xpath = "//*[@class='pay__partners']//ul/li/img")
+    private List<WebElement> payPartners;
+    @FindBy(xpath = "//*[@id='pay-section']//a[contains(@href, 'poryadok-oplaty-i-bezopasnost')]")
+    private WebElement linkHelpPaySection;
+    @FindBy(xpath = "//*[@id='connection-phone']")
+    private WebElement fieldPhone;
+    @FindBy(xpath = "//*[@id=\"pay-connection\"]//*[@data-method=\"krok\"]")
+    private WebElement payButtonKROK;
+    @FindBy(xpath = "//*[@id=\"pay-connection\"]//*[@data-method=\"card\"]")
+    private WebElement payButtonCard;
+
+    public PaySection() {
+        PageFactory.initElements(driver, this);
+    }
+
+    public String getPayWrapperTitle() {
+        return payWrapperTitle.getText();
+    }
+
+    public List<WebElement> getPayPartners() {
+        return payPartners;
+    }
+
+    public void setLinkHelpPaySection() {
+        linkHelpPaySection.click();
+    }
+
+    public void enterPhone(String phone) {
+        fieldPhone.clear();
+        fieldPhone.sendKeys(phone);
+    }
+
+    public void clickPayButtonKROK() {
+        payButtonKROK.click();
+    }
+
+    public void clickPayButtonCard() {
+        payButtonCard.click();
+    }
+}
