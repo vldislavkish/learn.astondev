@@ -1,16 +1,23 @@
 package lesson_9.pages.blocks;
 
+import lesson_9.ConfigProvider;
 import lesson_9.core.BaseSeleniumPage;
+import lombok.Getter;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.time.Duration;
 import java.util.List;
 import java.util.Set;
 
+@Getter
 public class PaySection extends BaseSeleniumPage {
-    public static final String expectTitle = "ОНЛАЙН ПОПОЛНЕНИЕ БЕЗ КОМИССИИ";
-    public static final Set<String> expectPayPartners = Set.of("visa", "mastercard", "белкарт", "крок");
+    private final String expectTitle = "ОНЛАЙН ПОПОЛНЕНИЕ БЕЗ КОМИССИИ";
+    private final Set<String> expectPayPartners = Set.of("visa", "mastercard", "белкарт", "крок");
+    private final String expectTitleLinkHelpPaySection = "Подробнее о сервисе";
 
     @FindBy(xpath = "//*[@class='pay__wrapper']//h2")
     private WebElement payWrapperTitle;
@@ -37,8 +44,14 @@ public class PaySection extends BaseSeleniumPage {
         return payPartners;
     }
 
-    public void setLinkHelpPaySection() {
+    public String getTitleLinkHelpPaySection() {
+        return linkHelpPaySection.getText();
+    }
+
+    public void openLinkHelpPaySection() {
         linkHelpPaySection.click();
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        wait.until(ExpectedConditions.urlContains(ConfigProvider.URL_HELP_PAY_SECTION));
     }
 
     public void enterPhone(String phone) {
