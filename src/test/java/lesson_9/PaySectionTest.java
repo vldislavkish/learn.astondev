@@ -5,9 +5,12 @@ import lesson_9.pages.MainPage;
 import lesson_9.pages.blocks.PaySection;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.openqa.selenium.WebElement;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
+import java.util.List;
+import java.util.Locale;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class PaySectionTest extends BaseSeleniumTest {
     private PaySection paySection;
@@ -21,9 +24,20 @@ public class PaySectionTest extends BaseSeleniumTest {
     }
 
     @Test
-    public void payWrapperTitle() {
+    public void payWrapperTitleTest() {
         String actualTitle = paySection.getPayWrapperTitle().replaceAll("\\s+", " ").strip();
         assertFalse(actualTitle.isBlank());
-        assertEquals(paySection.expectTitle, actualTitle);
+        assertEquals(PaySection.expectTitle, actualTitle);
+    }
+
+    @Test
+    public void payPartnersTest() {
+        List<WebElement> listPaySection = paySection.getPayPartners();
+        assertFalse(listPaySection.isEmpty());
+
+        for (WebElement payPartner : listPaySection) {
+            String actualPartnerName = payPartner.getAttribute("alt").toLowerCase(Locale.ROOT).strip();
+            assertTrue(PaySection.expectPayPartners.contains(actualPartnerName));
+        }
     }
 }

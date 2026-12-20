@@ -6,9 +6,11 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
 import java.util.List;
+import java.util.Set;
 
 public class PaySection extends BaseSeleniumPage {
     public static final String expectTitle = "ОНЛАЙН ПОПОЛНЕНИЕ БЕЗ КОМИССИИ";
+    public static final Set<String> expectPayPartners = Set.of("visa", "mastercard", "белкарт", "крок");
 
     @FindBy(xpath = "//*[@class='pay__wrapper']//h2")
     private WebElement payWrapperTitle;
