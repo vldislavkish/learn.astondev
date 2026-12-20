@@ -1,8 +1,8 @@
-package lesson_8.pages;
+package lesson_9.pages;
 
-import lesson_8.ConfigProvider;
-import lesson_8.core.BaseSeleniumPage;
-import lesson_8.pages.blocks.PaySection;
+import lesson_9.ConfigProvider;
+import lesson_9.core.BaseSeleniumPage;
+import lesson_9.pages.blocks.PaySection;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;

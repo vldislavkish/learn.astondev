@@ -1,6 +1,6 @@
-package lesson_8.pages.blocks;
+package lesson_9.pages.blocks;
 
-import lesson_8.core.BaseSeleniumPage;
+import lesson_9.core.BaseSeleniumPage;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
@@ -8,6 +8,8 @@ import org.openqa.selenium.support.PageFactory;
 import java.util.List;
 
 public class PaySection extends BaseSeleniumPage {
+    public static final String expectTitle = "ОНЛАЙН ПОПОЛНЕНИЕ БЕЗ КОМИССИИ";
+
     @FindBy(xpath = "//*[@class='pay__wrapper']//h2")
     private WebElement payWrapperTitle;
     @FindBy(xpath = "//*[@class='pay__partners']//ul/li/img")

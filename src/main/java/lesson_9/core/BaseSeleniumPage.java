@@ -1,4 +1,4 @@
-package lesson_8.core;
+package lesson_9.core;
 
 import org.openqa.selenium.WebDriver;
 
