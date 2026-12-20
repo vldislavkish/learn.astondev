@@ -8,9 +8,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebElement;
 
-import java.util.List;
-import java.util.Locale;
-import java.util.Objects;
+import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -30,8 +28,7 @@ public class PaySectionTest extends BaseSeleniumTest {
     @Test
     public void payWrapperTitleTest() {
         log.info("Pay Wrapper Title Test");
-        String actualTitle = paySection.getPayWrapperTitle().replaceAll("\\s+", " ").strip();
-        assertFalse(actualTitle.isBlank());
+        String actualTitle = paySection.getPayWrapperTitle().replaceAll("\\s+", " ").strip().toUpperCase(Locale.ROOT);
         assertEquals(paySection.getExpectTitle(), actualTitle);
         log.info("Pay Wrapper Title Test successful");
     }
@@ -40,11 +37,15 @@ public class PaySectionTest extends BaseSeleniumTest {
     public void payPartnersTest() {
         log.info("Pay Partners Test");
         List<WebElement> listPaySection = paySection.getPayPartners();
+        Set<String> actualPayPartners = new HashSet<>();
         assertFalse(listPaySection.isEmpty());
         for (WebElement payPartner : listPaySection) {
+            assertTrue(payPartner.isDisplayed());
             String actualPartnerName = Objects.requireNonNull(payPartner.getAttribute("alt")).toLowerCase(Locale.ROOT).strip();
+            actualPayPartners.add(actualPartnerName);
             assertTrue(paySection.getExpectPayPartners().contains(actualPartnerName));
         }
+        assertTrue(actualPayPartners.containsAll(paySection.getExpectPayPartners()));
         log.info("Pay Partners Test successful");
     }
 
@@ -52,7 +53,6 @@ public class PaySectionTest extends BaseSeleniumTest {
     public void linkHelpPaySectionTestA() {
         log.info("Link Help Pay Section Test A");
         String actualTitle = paySection.getTitleLinkHelpPaySection();
-        assertFalse(actualTitle.isBlank());
         assertEquals(paySection.getExpectTitleLinkHelpPaySection(), actualTitle);
         log.info("Link Help Pay Section Test A successful");
     }
