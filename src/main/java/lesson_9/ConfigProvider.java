@@ -11,7 +11,7 @@ public interface ConfigProvider {
     }
 
     String URL = readConfig().getString("url");
-    Integer TEL_TESTUSER = readConfig().getInt("testUser.tel");
+    String TEL_TESTUSER = readConfig().getString("testUser.tel");
     String URL_HELP_PAY_SECTION
             =  readConfig().getString("urlHelpPaySection");
 }

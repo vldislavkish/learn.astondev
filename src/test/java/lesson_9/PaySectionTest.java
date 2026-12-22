@@ -21,6 +21,7 @@ public class PaySectionTest extends BaseSeleniumTest {
         super.setUp();
         MainPage mainPage = new MainPage();
         mainPage.open();
+        mainPage.clickButtonCookieAgree();
         assertTrue(mainPage.isPaySectionDisplayed());
         paySection = mainPage.getPaySection();
     }
@@ -64,5 +65,15 @@ public class PaySectionTest extends BaseSeleniumTest {
         String url = driver.getCurrentUrl();
         assertTrue(Objects.requireNonNull(url).contains(ConfigProvider.URL_HELP_PAY_SECTION));
         log.info("Link Help Pay Section Test B successful");
+    }
+
+    @Test
+    public void payCommunicationKROKTest() {
+        log.info("Pay Communication KROK Test");
+        paySection.enterInputPayForm(PaySection.headersOption.COMMUNICATION, ConfigProvider.TEL_TESTUSER, "123", PaySection.payButtonOption.KROK);
+        paySection.switchToFrame(paySection.getIframePaymentWidget());
+        paySection.waitVisibilityOfWE(paySection.getAppWrapperContent());
+        assertTrue(paySection.getAppWrapperContent().isDisplayed());
+        log.info("Pay Communication KROK Test successful");
     }
 }
