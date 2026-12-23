@@ -70,8 +70,20 @@ public class PaySection extends BaseSeleniumPage {
     private WebElement inputWrapperLeft;
     @FindBy(xpath = "//*[@class=\"input-wrapper input-wrapper_label-right\"]")
     private WebElement inputWrapperRight;
-    @FindBy(xpath = "//label[@class=\"ng-tns-c2312288139-2 ng-star-inserted\"]")
-    private WebElement asd;
+    @FindBy(xpath = "//span[@class=\"ng-star-inserted\"]")
+    private WebElement sumModalField;
+    @FindBy(xpath = "//div[contains(@class, 'pay-description__text')]/span")
+    private WebElement descriptionModalField;
+    @FindBy(xpath = "//button[@type='submit']/span")
+    private WebElement buttonPayModalField;
+    @FindBy(xpath = "//label[@class='ng-tns-c2312288139-2 ng-star-inserted']")
+    private WebElement numCardMF;
+    @FindBy(xpath = "//label[@class='ng-tns-c2312288139-4 ng-star-inserted']")
+    private WebElement valPeriodMF;
+    @FindBy(xpath = "//label[@class='ng-tns-c2312288139-5 ng-star-inserted']")
+    private WebElement cvcMF;
+    @FindBy(xpath = "//label[@class='ng-tns-c2312288139-3 ng-star-inserted']")
+    private WebElement nameMF;
 
     public enum headersOption {
         CONNECTION("Услуги связи"),
@@ -152,6 +164,16 @@ public class PaySection extends BaseSeleniumPage {
 
         public String getTextField() {
             return this.getWEField().getAttribute("placeholder");
+        }
+
+        public void enterSum(double sum) {
+            if (sum <= 0 || sum >= 500) {
+                throw new IllegalArgumentException("Сумма должна быть строго больше 0 и меньше 500. Передано: \" + sum");
+            }
+
+            WebElement webElement = this.getWEField();
+            webElement.clear();
+            webElement.sendKeys(String.valueOf(sum));
         }
     }
 

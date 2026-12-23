@@ -112,8 +112,7 @@ public class PaySectionTest extends BaseSeleniumTest {
         phoneField.sendKeys(ConfigProvider.TEL_TESTUSER);
         WebElement sumField = PaySection.fieldsSum.CONNECTION.getWEField();
         assertTrue(sumField.isEnabled());
-        sumField.clear();
-        sumField.sendKeys("123");
+        PaySection.fieldsSum.CONNECTION.enterSum(123);
         WebElement buttonPay = PaySection.payButtonOption.CARD.getWEButton();
         assertTrue(buttonPay.isEnabled());
         buttonPay.click();
@@ -259,10 +258,40 @@ public class PaySectionTest extends BaseSeleniumTest {
         );
     }
 
-//    @Test
-//    public void appWrapperContentTest() {
-//        log.info("App Wrapper Content Test");
-//        this.payConnectionCardTest();
-//
-//    }
+    @Test
+    public void appWrapperContentTest() {
+        log.info("App Wrapper Content Test");
+        WebElement buttonHeader = paySection.getButtonSelectHeader();
+        assertTrue(buttonHeader.isEnabled());
+        buttonHeader.click();
+        WebElement listHeaders = paySection.getHeaderList();
+        assertTrue(listHeaders.isEnabled());
+        WebElement header = PaySection.headersOption.CONNECTION.getWEHeader();
+        header.isEnabled();
+        assertTrue(header.isDisplayed());
+        header.click();
+        WebElement phoneField = PaySection.fieldsPhone.CONNECTION.getWEField();
+        assertTrue(phoneField.isEnabled());
+        phoneField.clear();
+        phoneField.sendKeys(ConfigProvider.TEL_TESTUSER);
+        WebElement sumField = PaySection.fieldsSum.CONNECTION.getWEField();
+        assertTrue(sumField.isEnabled());
+        double sum = 123;
+        PaySection.fieldsSum.CONNECTION.enterSum(sum);
+        WebElement buttonPay = PaySection.payButtonOption.CARD.getWEButton();
+        assertTrue(buttonPay.isEnabled());
+        buttonPay.click();
+        paySection.switchToFrame(paySection.getIframePaymentWidget());
+        paySection.waitVisibilityOfWE(paySection.getAppWrapperContent());
+        assertTrue(paySection.getAppWrapperContent().isDisplayed());
+        assertEquals(String.format(Locale.US, "%.2f BYN", sum), paySection.getSumModalField().getText());
+        assertEquals(String.format(
+                "Оплата: Услуги связи Номер:375%s", ConfigProvider.TEL_TESTUSER
+        ), paySection.getDescriptionModalField().getText());
+        assertEquals(paySection.getButtonPayModalField().getText(), String.format(Locale.US, "Оплатить %.2f BYN", sum));
+        assertEquals("Номер карты", paySection.getNumCardMF().getText());
+        assertEquals("Срок действия", paySection.getValPeriodMF().getText());
+        assertEquals("CVC",  paySection.getCvcMF().getText());
+        assertEquals("Имя и фамилия на карте", paySection.getNameMF().getText());
+    }
 }
