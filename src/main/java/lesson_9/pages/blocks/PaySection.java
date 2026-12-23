@@ -16,6 +16,11 @@ import java.util.Set;
 
 @Getter
 public class PaySection extends BaseSeleniumPage {
+
+    public PaySection() {
+        PageFactory.initElements(driver, this);
+    }
+
     private final String expectTitle = "ОНЛАЙН ПОПОЛНЕНИЕ БЕЗ КОМИССИИ";
     private final Set<String> expectPayPartners = Set.of("visa", "mastercard", "белкарт", "крок");
     private final String expectTitleLinkHelpPaySection = "Подробнее о сервисе";
@@ -26,10 +31,6 @@ public class PaySection extends BaseSeleniumPage {
     private List<WebElement> payPartners;
     @FindBy(xpath = "//*[@id='pay-section']//a[contains(@href, 'poryadok-oplaty-i-bezopasnost')]")
     private WebElement linkHelpPaySection;
-    @FindBy(xpath = "//*[@id='connection-phone']")
-    private WebElement fieldPhone;
-    @FindBy(xpath = "//*[@id='connection-sum']")
-    private WebElement fieldSum;
     @FindBy(xpath = "//*[@id=\"pay-connection\"]//*[@data-method=\"krok\"]")
     private WebElement payButtonKROK;
     @FindBy(xpath = "//*[@id=\"pay-connection\"]//*[@data-method=\"card\"]")
@@ -38,25 +39,30 @@ public class PaySection extends BaseSeleniumPage {
     private WebElement appWrapperContent;
     @FindBy(xpath = "//iframe[@class=\"payment-widget-iframe\"]")
     private WebElement iframePaymentWidget;
-    @FindBy(xpath = "//*[@class=\"select__header\"]")
+    @FindBy(xpath = "//button[@class=\"select__header\"]")
     private WebElement buttonSelectHeader;
-    private String headerTemplate = "//p[@class=\"select__option\" and normalize-space()=\"%s\"]";
-    private String payButtonTemplate = "//*[@id=\"pay-connection\"]//*[@data-method=\"%s\"]";
+    @FindBy(xpath = "//ul[@class=\"select__list\"]")
+    private WebElement headerList;
+    @FindBy(xpath = "//*[@class=\"input-wrapper input-wrapper_label-left\"]")
+    private WebElement inputWrapperLeft;
+    @FindBy(xpath = "//*[@class=\"input-wrapper input-wrapper_label-right\"]")
+    private WebElement inputWrapperRight;
 
     public enum headersOption {
-        COMMUNICATION("Услуги связи"),
+        CONNECTION("Услуги связи"),
         INTERNET("Домашний интернет"),
         INSTALLMENT("Рассрочка"),
         ARREARS("Задолженность");
 
         private final String text;
+        private final String headerTemplate = "//p[@class=\"select__option\" and normalize-space()=\"%s\"]";
 
         headersOption(String text) {
             this.text = text;
         }
 
-        public String getText() {
-            return text;
+        public WebElement getWEHeader() {
+            return PaySection.driver.findElement(By.xpath(String.format(headerTemplate, text)));
         }
     }
 
@@ -65,18 +71,74 @@ public class PaySection extends BaseSeleniumPage {
         CARD("card");
 
         private final String text;
+        private final String payButtonTemplate = "//*[@id=\"pay-connection\"]//*[@data-method=\"%s\"]";
 
         payButtonOption(String text) {
             this.text = text;
         }
 
-        public String getText() {
-            return text;
+        public WebElement getWEButton() {
+            return PaySection.driver.findElement(By.xpath(String.format(payButtonTemplate, text)));
         }
     }
 
-    public PaySection() {
-        PageFactory.initElements(driver, this);
+    public enum fieldsPhone {
+        CONNECTION(" and @id=\"connection-phone\""),
+        INTERNET(" and @id=\"internet-phone\"");
+
+        private final String text;
+
+        fieldsPhone(String text) {
+            this.text = text;
+        }
+
+        public WebElement getWEField() {
+            return PaySection.driver.findElement(By.xpath(String.format("//input[@class=\"phone\"%s]", text)));
+        }
+
+        public WebElement getWEInvalidField() {
+            return PaySection.driver.findElement(By.xpath(String.format("//input[@class=\"phone invalid\"%s]", text)));
+        }
+    }
+
+    public enum fieldsSum {
+        CONNECTION(" and @id=\"connection-sum\""),
+        INTERNET(" and @id=\"internet-sum\""),
+        INSTALLMENT(" and @id=\"instalment-sum\""),
+        ARREARS(" and @id=\"arrears-sum\"");
+
+        private final String text;
+
+        fieldsSum(String text) {
+            this.text = text;
+        }
+
+        public WebElement getWEField() {
+            return PaySection.driver.findElement(By.xpath(String.format("//*[@class=\"total_rub\"%s]", text)));
+        }
+
+        public WebElement getWEInvalidField() {
+            return PaySection.driver.findElement(By.xpath(String.format("//*[@class=\"total_rub invalid\"%s]", text)));
+        }
+    }
+
+    public enum fieldScore {
+        INSTALLMENT(" and @id=\"score-instalment\""),
+        ARREARS(" and @id=\"score-arrears\"");
+
+        private String text;
+
+        fieldScore(String text) {
+            this.text = text;
+        }
+
+        public WebElement getWEField() {
+            return PaySection.driver.findElement(By.xpath(String.format("//*[@class=\"score\"%s]", text)));
+        }
+
+        public WebElement getWEInvalidField() {
+            return PaySection.driver.findElement(By.xpath(String.format("//*[@class=\"score invalid\"%s]", text)));
+        }
     }
 
     public String getPayWrapperTitle() {
@@ -92,26 +154,5 @@ public class PaySection extends BaseSeleniumPage {
         linkHelpPaySection.click();
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         wait.until(ExpectedConditions.urlContains(ConfigProvider.URL_HELP_PAY_SECTION));
-    }
-
-    public void enterInputPayForm(headersOption header, String phone, String sum, payButtonOption payButton) {
-        buttonSelectHeader.isEnabled();
-        buttonSelectHeader.click();
-        String xpathHeader = String.format(headerTemplate, header.getText());
-        PaySection.driver.findElement(By.xpath(xpathHeader)).click();
-        enterPhone(phone);
-        enterSum(sum);
-        String xpathPayButton = String.format(payButtonTemplate, payButton.getText());
-        PaySection.driver.findElement(By.xpath(xpathPayButton)).click();
-    }
-
-    public void enterPhone(String phone) {
-        fieldPhone.clear();
-        fieldPhone.sendKeys(phone);
-    }
-
-    public void enterSum(String sum) {
-        fieldSum.clear();
-        fieldSum.sendKeys(sum);
     }
 }

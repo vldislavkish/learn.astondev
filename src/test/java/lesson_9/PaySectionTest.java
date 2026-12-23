@@ -68,12 +68,85 @@ public class PaySectionTest extends BaseSeleniumTest {
     }
 
     @Test
-    public void payCommunicationKROKTest() {
+    public void payConnectionKROKTest() {
         log.info("Pay Communication KROK Test");
-        paySection.enterInputPayForm(PaySection.headersOption.COMMUNICATION, ConfigProvider.TEL_TESTUSER, "123", PaySection.payButtonOption.KROK);
+        WebElement buttonHeader = paySection.getButtonSelectHeader();
+        assertTrue(buttonHeader.isEnabled());
+        buttonHeader.click();
+        WebElement listHeaders = paySection.getHeaderList();
+        assertTrue(listHeaders.isEnabled());
+        WebElement header = PaySection.headersOption.CONNECTION.getWEHeader();
+        assertTrue(header.isDisplayed());
+        header.click();
+        WebElement phoneField = PaySection.fieldsPhone.CONNECTION.getWEField();
+        assertTrue(phoneField.isEnabled());
+        phoneField.clear();
+        phoneField.sendKeys(ConfigProvider.TEL_TESTUSER);
+        WebElement sumField = PaySection.fieldsSum.CONNECTION.getWEField();
+        assertTrue(sumField.isEnabled());
+        sumField.clear();
+        sumField.sendKeys("123");
+        WebElement buttonPay = PaySection.payButtonOption.KROK.getWEButton();
+        assertTrue(buttonPay.isEnabled());
+        buttonPay.click();
         paySection.switchToFrame(paySection.getIframePaymentWidget());
         paySection.waitVisibilityOfWE(paySection.getAppWrapperContent());
         assertTrue(paySection.getAppWrapperContent().isDisplayed());
         log.info("Pay Communication KROK Test successful");
+    }
+
+    @Test
+    public void payConnectionCardTest() {
+        log.info("Pay Communication Card Test");
+        WebElement buttonHeader = paySection.getButtonSelectHeader();
+        assertTrue(buttonHeader.isEnabled());
+        buttonHeader.click();
+        WebElement listHeaders = paySection.getHeaderList();
+        assertTrue(listHeaders.isEnabled());
+        WebElement header = PaySection.headersOption.CONNECTION.getWEHeader();
+        assertTrue(header.isDisplayed());
+        header.click();
+        WebElement phoneField = PaySection.fieldsPhone.CONNECTION.getWEField();
+        assertTrue(phoneField.isEnabled());
+        phoneField.clear();
+        phoneField.sendKeys(ConfigProvider.TEL_TESTUSER);
+        WebElement sumField = PaySection.fieldsSum.CONNECTION.getWEField();
+        assertTrue(sumField.isEnabled());
+        sumField.clear();
+        sumField.sendKeys("123");
+        WebElement buttonPay = PaySection.payButtonOption.CARD.getWEButton();
+        assertTrue(buttonPay.isEnabled());
+        buttonPay.click();
+        paySection.switchToFrame(paySection.getIframePaymentWidget());
+        paySection.waitVisibilityOfWE(paySection.getAppWrapperContent());
+        assertTrue(paySection.getAppWrapperContent().isDisplayed());
+        log.info("Pay Communication Card Test successful");
+    }
+
+    @Test
+    public void payCommunicationEmptyFieldsTest() {
+        log.info("Pay Communication Empty Fields Test");
+        WebElement buttonHeader = paySection.getButtonSelectHeader();
+        assertTrue(buttonHeader.isEnabled());
+        buttonHeader.click();
+        WebElement listHeaders = paySection.getHeaderList();
+        assertTrue(listHeaders.isEnabled());
+        WebElement header = PaySection.headersOption.CONNECTION.getWEHeader();
+        assertTrue(header.isDisplayed());
+        header.click();
+        WebElement phoneField = PaySection.fieldsPhone.CONNECTION.getWEField();
+        assertTrue(phoneField.isEnabled());
+        phoneField.clear();
+        phoneField.sendKeys("");
+        WebElement sumField = PaySection.fieldsSum.CONNECTION.getWEField();
+        assertTrue(sumField.isEnabled());
+        sumField.clear();
+        sumField.sendKeys("");
+        WebElement buttonPay = PaySection.payButtonOption.CARD.getWEButton();
+        assertTrue(buttonPay.isEnabled());
+        buttonPay.click();
+        assertTrue(PaySection.fieldsPhone.CONNECTION.getWEInvalidField().isDisplayed());
+        assertTrue(PaySection.fieldsSum.CONNECTION.getWEInvalidField().isDisplayed());
+        log.info("Pay Communication Empty Fields Test successful");
     }
 }
