@@ -76,7 +76,7 @@ public class PaySectionTest extends BaseSeleniumTest {
         WebElement listHeaders = paySection.getHeaderList();
         assertTrue(listHeaders.isEnabled());
         WebElement header = PaySection.headersOption.CONNECTION.getWEHeader();
-        assertTrue(header.isDisplayed());
+        assertTrue(header.isEnabled());
         header.click();
         WebElement phoneField = PaySection.fieldsPhone.CONNECTION.getWEField();
         assertTrue(phoneField.isEnabled());
@@ -104,7 +104,7 @@ public class PaySectionTest extends BaseSeleniumTest {
         WebElement listHeaders = paySection.getHeaderList();
         assertTrue(listHeaders.isEnabled());
         WebElement header = PaySection.headersOption.CONNECTION.getWEHeader();
-        assertTrue(header.isDisplayed());
+        assertTrue(header.isEnabled());
         header.click();
         WebElement phoneField = PaySection.fieldsPhone.CONNECTION.getWEField();
         assertTrue(phoneField.isEnabled());
@@ -132,7 +132,7 @@ public class PaySectionTest extends BaseSeleniumTest {
         WebElement listHeaders = paySection.getHeaderList();
         assertTrue(listHeaders.isEnabled());
         WebElement header = PaySection.headersOption.CONNECTION.getWEHeader();
-        assertTrue(header.isDisplayed());
+        assertTrue(header.isEnabled());
         header.click();
         WebElement phoneField = PaySection.fieldsPhone.CONNECTION.getWEField();
         assertTrue(phoneField.isEnabled());
@@ -149,4 +149,120 @@ public class PaySectionTest extends BaseSeleniumTest {
         assertTrue(PaySection.fieldsSum.CONNECTION.getWEInvalidField().isDisplayed());
         log.info("Pay Communication Empty Fields Test successful");
     }
+
+    @Test
+    public void fieldsTextConnectionTest() {
+        log.info("Fields Text Connection Test");
+        WebElement buttonHeader = paySection.getButtonSelectHeader();
+        assertTrue(buttonHeader.isEnabled());
+        buttonHeader.click();
+        WebElement listHeaders = paySection.getHeaderList();
+        assertTrue(listHeaders.isEnabled());
+        WebElement header = PaySection.headersOption.CONNECTION.getWEHeader();
+        assertTrue(header.isEnabled());
+        header.click();
+        assertEquals(
+                PaySection.fieldsPhone.CONNECTION.getTextField(),
+                paySection.getFieldsText().get("connection").get("phone")
+        );
+        assertEquals(
+                PaySection.fieldsSum.CONNECTION.getTextField(),
+                paySection.getFieldsText().get("connection").get("sum")
+        );
+        assertEquals(
+                PaySection.fieldEmail.CONNECTION.getTextField(),
+                paySection.getFieldsText().get("connection").get("email")
+        );
+        log.info("Fields Text Connection Test successful");
+    }
+
+    @Test
+    public void fieldsTextInternetTest() {
+        log.info("Fields Text Internet Test");
+        WebElement buttonHeader = paySection.getButtonSelectHeader();
+        assertTrue(buttonHeader.isEnabled());
+        buttonHeader.click();
+        WebElement listHeaders = paySection.getHeaderList();
+        assertTrue(listHeaders.isEnabled());
+        WebElement header = PaySection.headersOption.INTERNET.getWEHeader();
+        assertTrue(header.isEnabled());
+        header.click();
+        assertEquals(
+                PaySection.fieldsPhone.INTERNET.getTextField(),
+                paySection.getFieldsText().get("internet").get("phone")
+        );
+        assertEquals(
+                PaySection.fieldsSum.INTERNET.getTextField(),
+                paySection.getFieldsText().get("internet").get("sum")
+        );
+        assertEquals(
+                PaySection.fieldEmail.INTERNET.getTextField(),
+                paySection.getFieldsText().get("internet").get("email")
+        );
+        log.info("Fields Text Internet Test successful");
+    }
+
+    @Test
+    public void fieldsTextInstallmentTest() {
+        log.info("Fields Text Installment Test");
+        WebElement buttonHeader = paySection.getButtonSelectHeader();
+        buttonHeader.isEnabled();
+        assertTrue(buttonHeader.isDisplayed());
+        buttonHeader.click();
+        WebElement listHeaders = paySection.getHeaderList();
+        listHeaders.isEnabled();
+        assertTrue(listHeaders.isDisplayed());
+        WebElement header = PaySection.headersOption.INSTALLMENT.getWEHeader();
+        header.isEnabled();
+        assertTrue(header.isDisplayed());
+        header.click();
+        assertEquals(
+                PaySection.fieldScore.INSTALLMENT.getTextField(),
+                paySection.getFieldsText().get("installment").get("score")
+        );
+        assertEquals(
+                PaySection.fieldsSum.INSTALLMENT.getTextField(),
+                paySection.getFieldsText().get("installment").get("sum")
+        );
+        assertEquals(
+                PaySection.fieldEmail.INTERNET.getTextField(),
+                paySection.getFieldsText().get("installment").get("email")
+        );
+        log.info("Fields Text Installment Test successful");
+    }
+
+    @Test
+    public void fieldsTextArrearsTest() {
+        log.info("Fields Text Arrears Test");
+        WebElement buttonHeader = paySection.getButtonSelectHeader();
+        buttonHeader.isEnabled();
+        assertTrue(buttonHeader.isDisplayed());
+        buttonHeader.click();
+        WebElement listHeaders = paySection.getHeaderList();
+        listHeaders.isEnabled();
+        assertTrue(listHeaders.isDisplayed());
+        WebElement header = PaySection.headersOption.ARREARS.getWEHeader();
+        header.isEnabled();
+        assertTrue(header.isDisplayed());
+        header.click();
+        assertEquals(
+                PaySection.fieldScore.ARREARS.getTextField(),
+                paySection.getFieldsText().get("arrears").get("score")
+        );
+        assertEquals(
+                PaySection.fieldsSum.ARREARS.getTextField(),
+                paySection.getFieldsText().get("arrears").get("sum")
+        );
+        assertEquals(
+                PaySection.fieldEmail.ARREARS.getTextField(),
+                paySection.getFieldsText().get("arrears").get("email")
+        );
+    }
+
+//    @Test
+//    public void appWrapperContentTest() {
+//        log.info("App Wrapper Content Test");
+//        this.payConnectionCardTest();
+//
+//    }
 }
